@@ -1,0 +1,146 @@
+/* ==========================================================================
+   3-Tier Design Tokens (1:1 synced with Figma: brand -> alias -> mapped)
+   4px grid, Golos Text + JetBrains Mono, Zero borders, WCAG 2.2 AA
+   ========================================================================== */
+
+:root {
+  /* --- TIER 1: BRAND (Primitives) --- */
+  --brand-neutral-0: #FFFFFF;
+  --brand-neutral-50: #F8F9FB;
+  --brand-neutral-100: #F2F4F7;
+  --brand-neutral-150: #E8ECF1;
+  --brand-neutral-200: #DCE1E9;
+  --brand-neutral-400: #5B6474; /* WCAG 2.2 AA verified: 5.97:1 on white, 5.03:1 on muted */
+  --brand-neutral-600: #525B6B;
+  --brand-neutral-900: #141820;
+
+  --brand-blue-50: #EDF3FF;
+  --brand-blue-100: #D9E6FF;
+  --brand-blue-500: #2260FF;
+  --brand-blue-600: #184CE0;
+  --brand-blue-700: #123AB0;
+
+  --brand-violet-50: #F2EEFF;
+  --brand-violet-100: #E3DAFF;
+  --brand-violet-500: #6D4AFF;
+  --brand-violet-600: #5835EB;
+  --brand-violet-700: #4524C7;
+
+  --brand-green-50: #E9F8EF;
+  --brand-green-500: #16A34A;
+  --brand-green-700: #117A37;
+
+  --brand-amber-50: #FEF6E2;
+  --brand-amber-500: #D97706;
+  --brand-amber-700: #A35404;
+
+  --brand-red-50: #FDECEF;
+  --brand-red-500: #E11D48;
+  --brand-red-700: #B21437;
+
+  --brand-font-golos: 'Golos Text', -apple-system, BlinkMacSystemFont, sans-serif;
+  --brand-font-jetbrains: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* --- TIER 2: ALIAS (Role Scales & 4px Grid) --- */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+
+  --radius-4: 4px;
+  --radius-8: 8px;
+  --radius-12: 12px;
+  --radius-16: 16px;
+  --radius-20: 20px;
+  --radius-full: 999px;
+
+  --font-ui: var(--brand-font-golos);
+  --font-mono: var(--brand-font-jetbrains);
+
+  /* --- TIER 3: MAPPED (Semantic UI Tokens) --- */
+  --bg-page: var(--brand-neutral-100);
+  --bg-surface: var(--brand-neutral-0);
+  --bg-surface-subtle: var(--brand-neutral-50);
+  --bg-surface-muted: var(--brand-neutral-150);
+  --bg-surface-hover: var(--brand-neutral-200);
+
+  --bg-action-primary: var(--brand-blue-500);
+  --bg-action-primary-hover: var(--brand-blue-600);
+  --bg-action-primary-soft: var(--brand-blue-50);
+
+  --bg-action-ai: var(--brand-violet-500);
+  --bg-action-ai-hover: var(--brand-violet-600);
+  --bg-action-ai-soft: var(--brand-violet-50);
+  --bg-action-ai-subtle: var(--brand-violet-100);
+
+  --bg-success-soft: var(--brand-green-50);
+  --bg-warning-soft: var(--brand-amber-50);
+  --bg-danger-soft: var(--brand-red-50);
+
+  --text-primary: var(--brand-neutral-900);
+  --text-secondary: var(--brand-neutral-600);
+  --text-tertiary: var(--brand-neutral-400);
+  --text-on-color: var(--brand-neutral-0);
+  --text-action: var(--brand-blue-600);
+  --text-ai: var(--brand-violet-700);
+  --text-success: var(--brand-green-700);
+  --text-warning: var(--brand-amber-700);
+  --text-danger: var(--brand-red-700);
+
+  --icon-primary: var(--brand-neutral-900);
+  --icon-secondary: var(--brand-neutral-600);
+  --icon-tertiary: var(--brand-neutral-400);
+  --icon-on-color: var(--brand-neutral-0);
+  --icon-action: var(--brand-blue-600);
+  --icon-ai: var(--brand-violet-600);
+  --icon-success: var(--brand-green-700);
+  --icon-warning: var(--brand-amber-700);
+  --icon-danger: var(--brand-red-700);
+
+  /* Soft elevation instead of borders */
+  --elevation-subtle: 0 2px 8px rgba(20, 24, 32, 0.05);
+  --elevation-popover: 0 8px 24px -4px rgba(20, 24, 32, 0.10);
+  --elevation-focus: 0 0 0 3px rgba(34, 96, 255, 0.35);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 20px;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, textarea {
+  font-family: inherit;
+  border: none;
+  outline: none;
+}
+
+button:focus-visible, input:focus-visible, textarea:focus-visible {
+  box-shadow: var(--elevation-focus);
+}
+
+/* Typography helpers */
+.t-h1 { font-size: 24px; line-height: 32px; font-weight: 600; margin: 0; }
+.t-h2 { font-size: 18px; line-height: 24px; font-weight: 600; margin: 0; }
+.t-h3 { font-size: 15px; line-height: 20px; font-weight: 600; margin: 0; }
+.t-body-m { font-size: 14px; line-height: 20px; font-weight: 400; }
+.t-body-m-med { font-size: 14px; line-height: 20px; font-weight: 500; }
+.t-body-s { font-size: 13px; line-height: 20px; font-weight: 400; }
+.t-body-s-med { font-size: 13px; line-height: 20px; font-weight: 500; }
+.t-caption { font-size: 12px; line-height: 16px; font-weight: 500; }
+.t-mono { font-family: var(--font-mono); font-size: 12px; line-height: 16px; font-weight: 500; }
+.t-mono-bold { font-family: var(--font-mono); font-size: 13px; line-height: 16px; font-weight: 700; }
